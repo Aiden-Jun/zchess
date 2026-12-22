@@ -26,6 +26,21 @@ impl Level {
         }
     }
 
+    /// Measured against Stockfish with `src/bin/elo.rs`; measure again if `limits` changes.
+    pub fn elo(self) -> u32 {
+        match self {
+            Level::Easy => 900,
+            Level::Medium => 1370,
+            Level::Hard => 2370,
+        }
+    }
+
+    /// The level as shown in choices, such as `Easy (~900 Elo)`.
+    pub fn label(self) -> String {
+        let name = self.name();
+        format!("{}{} (~{} Elo)", name[..1].to_uppercase(), &name[1..], self.elo())
+    }
+
     pub fn parse(s: &str) -> Option<Level> {
         Level::ALL.into_iter().find(|l| l.name() == s)
     }

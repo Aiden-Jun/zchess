@@ -532,7 +532,7 @@ fn log<T>(result: serenity::Result<T>) {
 pub fn commands() -> Vec<CreateCommand> {
     let level = Level::ALL.into_iter().fold(
         CreateCommandOption::new(CommandOptionType::String, "level", "How strong ZChess plays (default: medium)"),
-        |o, l| o.add_string_choice(l.name(), l.name()),
+        |o, l| o.add_string_choice(l.label(), l.name()),
     );
     vec![
         CreateCommand::new("play")
@@ -694,5 +694,8 @@ mod tests {
             assert!(c["description"].as_str().unwrap().len() <= 100);
         }
         assert_eq!(json.as_array().unwrap().len(), 4);
+        let level = &json[0]["options"][1]["choices"][1];
+        assert_eq!(level["name"], "Medium (~1370 Elo)");
+        assert_eq!(level["value"], "medium");
     }
 }

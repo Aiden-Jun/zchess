@@ -197,7 +197,7 @@ pub fn help() -> (CreateEmbed, Vec<CreateActionRow>) {
         .into_iter()
         .map(|l| {
             CreateButton::new(format!("quick:{}", l.name()))
-                .label(format!("Play {}", l.name()))
+                .label(l.label())
                 .style(match l {
                     Level::Easy => ButtonStyle::Success,
                     Level::Medium => ButtonStyle::Primary,
