@@ -1,0 +1,19 @@
+services:
+  zchess:
+    build: .
+    image: zchess:local
+    container_name: zchess
+    restart: unless-stopped
+    user: "${ZCHESS_UID:-1000}:${ZCHESS_GID:-1000}"
+    volumes:
+      - ./config:/config:ro
+      - ./data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    logging:
+      options: { max-size: "5m", max-file: "2" }
+    labels:
+      # Built here, so there is nothing for Watchtower to pull.
+      com.centurylinklabs.watchtower.enable: "false"

@@ -1,0 +1,5 @@
+/target
+/tools
+/data
+/config/config.toml
+.DS_Store

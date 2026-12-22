@@ -1,0 +1,21 @@
+[package]
+name = "zchess"
+version = "0.1.0"
+edition = "2024"
+default-run = "zchess"
+
+[profile.dev]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+
+[dependencies]
+rand = "0.10.5"
+resvg = "0.45"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+serenity = { version = "0.12.5", default-features = false, features = ["builder", "cache", "client", "gateway", "http", "model", "rustls_backend"] }
+shakmaty = "0.30.0"
+tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread", "signal", "time", "sync"] }
+toml = "1.2.3"

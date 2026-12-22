@@ -1,0 +1,7 @@
+# Copy this file to config.toml, then fill in both values.
+
+# Discord Developer Portal > your app > Bot > Reset Token
+token = ""
+
+# In Discord, turn on Developer Mode, right-click the channel, Copy Channel ID
+channel_id = ""
