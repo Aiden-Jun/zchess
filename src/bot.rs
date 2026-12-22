@@ -151,7 +151,7 @@ impl Bot {
         let me = c.user.id.get();
         if c.data.name == "help" {
             let (embed, rows) = view::help();
-            let m = CreateInteractionResponseMessage::new().embed(embed).components(rows).ephemeral(true);
+            let m = CreateInteractionResponseMessage::new().embed(embed).components(rows);
             return c.create_response(ctx, CreateInteractionResponse::Message(m)).await;
         }
         if c.channel_id != self.channel {
