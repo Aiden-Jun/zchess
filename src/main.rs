@@ -1,4 +1,4 @@
-use serenity::all::{Client, GatewayIntents};
+use serenity::all::{ActivityData, Client, GatewayIntents};
 use std::{path::Path, sync::Arc, time::Duration};
 use zchess::{bot::{Bot, Handler}, config::{self, Config}, store::Store};
 
@@ -30,7 +30,10 @@ async fn run() {
         };
         let handler = Handler(Arc::new(Bot::new(config.channel, store)));
         // Slash commands, menus and buttons need no special permissions to read.
-        let client = Client::builder(&config.token, GatewayIntents::GUILDS).event_handler(handler).await;
+        let client = Client::builder(&config.token, GatewayIntents::GUILDS)
+            .activity(ActivityData::playing("chess"))
+            .event_handler(handler)
+            .await;
         let result = match client {
             Ok(mut c) => c.start().await,
             Err(e) => Err(e),

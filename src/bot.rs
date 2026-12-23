@@ -564,7 +564,6 @@ pub struct Handler(pub Arc<Bot>);
 impl EventHandler for Handler {
     async fn ready(&self, ctx: Context, ready: Ready) {
         println!("Connected as {}", ready.user.name);
-        ctx.set_activity(Some(ActivityData::playing("chess · /play")));
         if self.0.started.swap(true, Ordering::Relaxed) {
             return; // Only a reconnection.
         }
