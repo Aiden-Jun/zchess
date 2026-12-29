@@ -103,4 +103,8 @@ Outside Docker, these variables set the file locations:
 | `ZCHESS_CONFIG` | `config/config.toml` | Settings file |
 | `ZCHESS_DATA` | `data` | Folder for saved games |
 
-The piece shapes are by Colin M.L. Burnett, used under the BSD licence option.
+## License
+
+Copyright (C) 2026 Aiden Jun. ZChess is licensed under the [GNU GPL](LICENSE), version 3 or any later version.
+
+The piece shapes are by Colin M.L. Burnett, used under the BSD license. See [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).
